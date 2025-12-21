@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Proyectos destacados de Cristhian Apolo">
+    <title>Proyectos - Cristhian Apolo</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">CA</div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="projects.html" class="nav-link active">Projects</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Projects Section -->
+    <section class="projects">
+        <div class="projects-container">
+            <h1 class="section-title">📁 Proyectos Destacados</h1>
+
+            <!-- Filtros de Categoría -->
+            <div class="project-filters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="apps">📱 Apps</button>
+                <button class="filter-btn" data-filter="webs">🌐 Webs</button>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Proyecto 1 -->
+                <div class="project-card" data-category="webs">
+                    <div class="project-header">
+                        <h2>🥛 Tienda Online Ecolac</h2>
+                        <span class="project-status">✓ Producción</span>
+                    </div>
+                    <p class="project-description">
+                        Plataforma de e-commerce para venta de productos lácteos premium. Incluye catálogo completo,
+                        carrito de compras, pasarela de pagos integrada y sistema de gestión de órdenes.
+                        Optimizada para conversión y experiencia de usuario.
+                    </p>
+                    <div class="project-role">
+                        <strong>👨‍💻 Rol:</strong> Desarrollador Ecommerce
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">PrestaShop</span>
+                        <span class="tech-tag">PHP</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">JavaScript</span>
+                    </div>
+                    <a href="https://ecolac.com.ec/" target="_blank" class="project-link-external">🔗
+                        https://ecolac.com.ec/</a>
+                </div>
+
+                <!-- Proyecto 2 -->
+                <div class="project-card" data-project="mcbox" data-category="apps">
+                    <div class="project-header">
+                        <h2>🚚 MCBox - App Courier Ecuador</h2>
+                        <span class="project-status">✓ Producción</span>
+                    </div>
+                    <p class="project-description">
+                        Aplicación móvil / web / IOS para servicio de courier en Ecuador. Permite hacer un registro de
+                        un nuevo usuario y la creación del código del casillero virtual del usuario.
+                        El backend y data se maneja con Firebase.
+                    </p>
+                    <div class="project-role">
+                        <strong>👨‍💻 Rol:</strong> Desarrollador Mobile Full-Stack
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">Flutter</span>
+                        <span class="tech-tag">Firebase</span>
+                        <span class="tech-tag">Google Maps</span>
+                        <span class="tech-tag">Dart</span>
+                    </div>
+                    <a href="https://mcbox-ec.web.app/" target="_blank" class="project-link-external">🔗
+                        https://mcbox-ec.web.app/</a>
+                    <a href="#" class="project-link" onclick="openProjectModal(event, 'mcbox')">🖼️ Ver Galería</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 Cristhian Apolo. All rights reserved.</p>
+    </footer>
+
+    <!-- Modal de Galería de Proyectos -->
+    <div id="projectModal" class="project-modal">
+        <div class="modal-overlay" onclick="closeProjectModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeProjectModal()">✕</button>
+            <div class="carousel-container">
+                <div class="carousel-track">
+                    <!-- Los slides se generan dinámicamente con JavaScript -->
+                </div>
+                <button class="carousel-btn carousel-prev" onclick="prevSlide()">❮</button>
+                <button class="carousel-btn carousel-next" onclick="nextSlide()">❯</button>
+                <div class="carousel-indicators" id="indicators"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
