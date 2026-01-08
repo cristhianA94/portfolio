@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Sobre Cristhian Apolo - Software Engineer">
     <title>About - Cristhian Apolo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
     <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 
@@ -26,41 +27,37 @@
     <!-- About Section -->
     <section class="about">
         <div class="about-container">
-            <h1 class="section-title">👨‍💻 Sobre Mí</h1>
+            <h1 class="section-title animate__animated animate__fadeInDown">👨‍💻 Sobre Mí</h1>
 
-            <div class="about-content">
-                <div class="about-image-wrapper">
+            <!-- About Intro Section -->
+            <div class="about-content about-intro">
+                <div class="about-image-wrapper animate__animated animate__slideInLeft">
                     <img src="assets/images/mia.jpg" alt="Cristhian Apolo" class="about-image">
                     <div class="about-image-overlay"></div>
                 </div>
 
-                <div class="about-text">
-                    <h2>Ingeniero en Sistemas & Software Engineer</h2>
+                <div class="about-text animate__animated animate__slideInRight">
+                    <h2>¿Quién soy?</h2>
 
                     <p>
-                        Soy Ingeniero en Sistemas y Software Engineer con más de 3 años de experiencia profesional
-                        desarrollando aplicaciones web y mobile en entornos reales de producción. He trabajado
-                        principalmente con Angular y Flutter, participando en proyectos empresariales donde la calidad
-                        del código, el rendimiento y la escalabilidad son clave.
+                        ¡Hola! Soy Cristhian Apolo, desarrollador de software lojano, nacido en uno de los países con
+                        mayor riqueza en biodiversidad y culturas: Ecuador 🇪🇨
+                        Me mueven los viajes y la aventura: acampar, subir montañas, perderme entre cascadas, ríos y
+                        lagunas.
                     </p>
-
-                    <h3>💼 Mi Experiencia</h3>
                     <p>
-                        Tengo experiencia integrando APIs, trabajando con Firebase y servicios AWS, y colaborando en
-                        equipos bajo metodologías ágiles. Me enfoco en construir soluciones mantenibles, con buena
-                        experiencia de usuario y orientadas a resolver problemas reales del negocio.
+                        La música es parte esencial de mi vida; toco la guitarra y canto por hobbie, con el rock, metal,
+                        jazz, hip hop, rap, lo instrumental y los géneros latinos siempre de fondo.
                     </p>
-
-                    <h3>🎯 Especialidades</h3>
-                    <ul class="experience-list">
-                        <li>Desarrollo de aplicaciones web escalables con Angular y TypeScript</li>
-                        <li>Creación de aplicaciones móviles multiplataforma con Flutter</li>
-                        <li>Construcción de APIs REST con Node.js siguiendo principios SOLID</li>
-                        <li>Gestión de bases de datos relacionales y NoSQL</li>
-                        <li>Despliegue y configuración en AWS con buenas prácticas de seguridad</li>
-                        <li>Integración continua/Despliegue continuo (CI/CD)</li>
-                        <li>Trabajo colaborativo con Git y metodologías ágiles</li>
-                    </ul>
+                    <p>
+                        Soy una persona curiosa por naturaleza, apasionado por las
+                        ciencias, la filosofía y el análisis profundo del mundo, la sociedad y el comportamiento humano.
+                        Aunque introvertido, me defino como alguien sincero, leal, respetuoso y empático.
+                    </p>
+                    <p>
+                        Hoy, exploro activamente el mundo de la inteligencia artificial para optimizar tiempo y
+                        recursos, y crear soluciones que ayuden a crecer a empresas y negocios de forma inteligente.
+                    </p>
 
                     <h3>💡 Mi Filosofía</h3>
                     <p>
@@ -70,64 +67,143 @@
                 </div>
             </div>
 
+            <!-- About Experience Section -->
+            <div class="about-content about-experience">
+                <div class="about-image-wrapper about-experience-image animate__animated animate__slideInLeft">
+                    <div class="experience-visual">
+                        <div class="experience-icon">💼</div>
+                        <div class="experience-years">5+ Años</div>
+                    </div>
+                </div>
+
+                <div class="about-text animate__animated animate__slideInRight">
+                    <h3>💼 Mi Experiencia</h3>
+                    <p>
+                        Soy Ingeniero en Sistemas y Software Engineer con más de 5 años de experiencia profesional
+                        desarrollando aplicaciones web y mobile en entornos reales de producción. He trabajado
+                        principalmente con Angular y Flutter, participando en proyectos empresariales donde la calidad
+                        del código, el rendimiento y la escalabilidad son clave.
+                    </p>
+                    <p>
+                        Tengo experiencia integrando APIs, trabajando con Firebase y servicios AWS, y colaborando en
+                        equipos bajo metodologías ágiles. Me enfoco en construir soluciones mantenibles, con buena
+                        experiencia de usuario y orientadas a resolver problemas reales del negocio.
+                    </p>
+                </div>
+            </div>
+
+            <!-- About Specialties Section -->
+            <div class="specialties-full-section">
+                <h3 class="specialties-title animate__animated animate__fadeInDown">🎯 Especialidades</h3>
+                <div class="specialties-grid animate__animated animate__fadeInUp">
+                    <div class="specialty-card" style="--animate-delay: 0.1s;">
+                        <div class="specialty-card-icon">🌐</div>
+                        <h4>Frontend</h4>
+                        <p>Aplicaciones web escalables con Angular, HTML5, CSS3, JavaScript y TypeScript</p>
+                    </div>
+                    <div class="specialty-card" style="--animate-delay: 0.2s;">
+                        <div class="specialty-card-icon">📱</div>
+                        <h4>Mobile</h4>
+                        <p>Apps multiplataforma con Flutter siguiendo mejores prácticas de UX/UI</p>
+                    </div>
+                    <div class="specialty-card" style="--animate-delay: 0.3s;">
+                        <div class="specialty-card-icon">⚙️</div>
+                        <h4>Backend</h4>
+                        <p>APIs REST con Node.js, Express y principios SOLID, Firebase y bases de datos</p>
+                    </div>
+                    <div class="specialty-card" style="--animate-delay: 0.4s;">
+                        <div class="specialty-card-icon">☁️</div>
+                        <h4>DevOps & Cloud</h4>
+                        <p>Despliegue en AWS, Docker, CI/CD, gestión de infraestructura con buenas prácticas</p>
+                    </div>
+                    <div class="specialty-card" style="--animate-delay: 0.5s;">
+                        <div class="specialty-card-icon">🔗</div>
+                        <h4>Integración</h4>
+                        <p>Integración de APIs, servicios externos y sistemas complejos en producción</p>
+                    </div>
+                    <div class="specialty-card" style="--animate-delay: 0.6s;">
+                        <div class="specialty-card-icon">👥</div>
+                        <h4>Metodologías Ágiles</h4>
+                        <p>Trabajo colaborativo con Git, Scrum, Kanban y mejora continua del código</p>
+                    </div>
+                </div>
+            </div>
+
             <!-- Estadísticas -->
-            <div class="about-stats">
-                <div class="stat-item">
-                    <div class="stat-number">3+</div>
+            <div class="about-stats animate__animated animate__fadeInUp animate__delay-1s">
+                <div class="stat-item animate__animated animate__zoomIn" style="--animate-delay: 0.2s;">
+                    <div class="stat-number">5+</div>
                     <div class="stat-label">Años de Experiencia</div>
                 </div>
-                <div class="stat-item">
+                <div class="stat-item animate__animated animate__zoomIn" style="--animate-delay: 0.3s;">
                     <div class="stat-number">15+</div>
                     <div class="stat-label">Proyectos Completados</div>
                 </div>
-                <div class="stat-item">
+                <div class="stat-item animate__animated animate__zoomIn" style="--animate-delay: 0.4s;">
                     <div class="stat-number">20+</div>
                     <div class="stat-label">Clientes Satisfechos</div>
                 </div>
-                <div class="stat-item">
+                <div class="stat-item animate__animated animate__zoomIn" style="--animate-delay: 0.5s;">
                     <div class="stat-number">100%</div>
                     <div class="stat-label">Dedicación</div>
                 </div>
             </div>
 
-            <div class="about-sidebar">
+            <div class="about-sidebar animate__animated animate__fadeInUp animate__delay-2s">
                 <div class="skills-section">
                     <h3>🛠️ Skills Principales</h3>
                     <div class="skill-category">
                         <h4>🎨 Frontend</h4>
                         <div class="skill-tags">
-                            <span class="skill-tag">Angular</span>
-                            <span class="skill-tag">HTML5</span>
-                            <span class="skill-tag">CSS3</span>
-                            <span class="skill-tag">Javascript</span>
-                            <span class="skill-tag">TypeScript</span>
+                            <span class="skill-tag animate__animated animate__pulse"
+                                style="--animate-delay: 0.1s;">Angular</span>
+                            <span class="skill-tag animate__animated animate__pulse"
+                                style="--animate-delay: 0.15s;">HTML5</span>
+                            <span class="skill-tag animate__animated animate__pulse"
+                                style="--animate-delay: 0.2s;">CSS3</span>
+                            <span class="skill-tag animate__animated animate__pulse"
+                                style="--animate-delay: 0.25s;">Javascript</span>
+                            <span class="skill-tag animate__animated animate__pulse"
+                                style="--animate-delay: 0.3s;">TypeScript</span>
                         </div>
                     </div>
                     <div class="skill-category">
                         <h4>📱 Mobile</h4>
                         <div class="skill-tags">
-                            <span class="skill-tag">Flutter</span>
-                            <span class="skill-tag">Dart</span>
+                            <span class="skill-tag animate__animated animate__pulse"
+                                style="--animate-delay: 0.35s;">Flutter</span>
+                            <span class="skill-tag animate__animated animate__pulse"
+                                style="--animate-delay: 0.4s;">Dart</span>
                         </div>
                     </div>
                     <div class="skill-category">
                         <h4>⚙️ Backend</h4>
                         <div class="skill-tags">
-                            <span class="skill-tag">Node.js</span>
-                            <span class="skill-tag">Express</span>
-                            <span class="skill-tag">Java</span>
-                            <span class="skill-tag">Firebase</span>
-                            <span class="skill-tag">SQL</span>
-                            <span class="skill-tag">Sybase</span>
+                            <span class="skill-tag animate__animated animate__pulse"
+                                style="--animate-delay: 0.45s;">Node.js</span>
+                            <span class="skill-tag animate__animated animate__pulse"
+                                style="--animate-delay: 0.5s;">Express</span>
+                            <span class="skill-tag animate__animated animate__pulse"
+                                style="--animate-delay: 0.55s;">Java</span>
+                            <span class="skill-tag animate__animated animate__pulse"
+                                style="--animate-delay: 0.6s;">Firebase</span>
+                            <span class="skill-tag animate__animated animate__pulse"
+                                style="--animate-delay: 0.65s;">SQL</span>
+                            <span class="skill-tag animate__animated animate__pulse"
+                                style="--animate-delay: 0.7s;">Sybase</span>
                         </div>
                     </div>
                     <div class="skill-category">
                         <h4>☁️ DevOps & Cloud</h4>
                         <div class="skill-tags">
-                            <span class="skill-tag">AWS</span>
-                            <span class="skill-tag">Docker</span>
-                            <span class="skill-tag">Git</span>
-                            <span class="skill-tag">CI/CD</span>
+                            <span class="skill-tag animate__animated animate__pulse"
+                                style="--animate-delay: 0.75s;">AWS</span>
+                            <span class="skill-tag animate__animated animate__pulse"
+                                style="--animate-delay: 0.8s;">Docker</span>
+                            <span class="skill-tag animate__animated animate__pulse"
+                                style="--animate-delay: 0.85s;">Git</span>
+                            <span class="skill-tag animate__animated animate__pulse"
+                                style="--animate-delay: 0.9s;">CI/CD</span>
                         </div>
                     </div>
                 </div>
@@ -151,13 +227,20 @@
                 <div class="interests-section">
                     <h3>🌟 Intereses</h3>
                     <div class="interests-grid">
-                        <span class="interest-tag">DevOps</span>
-                        <span class="interest-tag">Guitarra</span>
-                        <span class="interest-tag">Arte</span>
-                        <span class="interest-tag">Gimnasio</span>
-                        <span class="interest-tag">Lectura</span>
-                        <span class="interest-tag">Psicología</span>
-                        <span class="interest-tag">Espiritualidad</span>
+                        <span class="interest-tag animate__animated animate__fadeInUp"
+                            style="--animate-delay: 0.1s;">Ecommerce</span>
+                        <span class="interest-tag animate__animated animate__fadeInUp"
+                            style="--animate-delay: 0.2s;">Guitarra</span>
+                        <span class="interest-tag animate__animated animate__fadeInUp"
+                            style="--animate-delay: 0.3s;">Arte</span>
+                        <span class="interest-tag animate__animated animate__fadeInUp"
+                            style="--animate-delay: 0.4s;">Gimnasio</span>
+                        <span class="interest-tag animate__animated animate__fadeInUp"
+                            style="--animate-delay: 0.5s;">Lectura</span>
+                        <span class="interest-tag animate__animated animate__fadeInUp"
+                            style="--animate-delay: 0.6s;">Psicología</span>
+                        <span class="interest-tag animate__animated animate__fadeInUp"
+                            style="--animate-delay: 0.7s;">Espiritualidad</span>
                     </div>
                 </div>
             </div>
