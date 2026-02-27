@@ -1,494 +1,240 @@
 /**
- * Main JavaScript File
- * Portfolio de Cristhian Apolo
- * Funcionalidad mínima y limpia
+ * Go Top
+ * Infinite Slide
+ * Update Clock
+ * Cursor Trail
+ * Counter
+ * Scroll Link
+ * Setting Color
+ * Open Menu
+ * Click Active
  */
 
-// ============================================
-// VARIABLES GLOBALES PARA CAROUSEL
-// ============================================
-let currentSlideIndex = 0;
-let currentProjectSlides = [];
+(function ($) {
+    "use strict";
 
-// ============================================
-// FUNCIONALIDADES DEL FILTRO DE PROYECTOS
-// ============================================
+    /* Go Top
+    -------------------------------------------------------------------------*/
+    var goTop = function () {
+        var $goTop = $("#goTop");
+        var $borderProgress = $(".border-progress");
+        var $footer = $(".tf-footer");
 
-/**
- * Inicializa los filtros de proyectos
- */
-function initProjectFilters() {
-    const filterBtns = document.querySelectorAll('.filter-btn');
+        $(window).on("scroll", function () {
+            var scrollTop = $(window).scrollTop();
+            var docHeight = $(document).height() - $(window).height();
+            var scrollPercent = (scrollTop / docHeight) * 100;
+            var progressAngle = (scrollPercent / 100) * 360;
 
-    filterBtns.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.preventDefault();
-            const filterValue = btn.getAttribute('data-filter');
+            $borderProgress.css("--progress-angle", progressAngle + "deg");
 
-            // Remover active de todos los botones
-            filterBtns.forEach(b => b.classList.remove('active'));
+            var windowBottom = scrollTop + $(window).height();
+            var hasFooter = $footer.length > 0;
+            var footerOffset = hasFooter ? $footer.offset().top : Infinity;
 
-            // Agregar active al botón clickeado
-            btn.classList.add('active');
-
-            // Filtrar proyectos
-            filterProjects(filterValue);
+            if (scrollTop > 100 && windowBottom < footerOffset) {
+                $goTop.addClass("show");
+            } else {
+                $goTop.removeClass("show");
+            }
         });
-    });
-}
 
-/**
- * Filtra los proyectos por categoría
- * @param {string} filter - Categoría a filtrar (all, apps, webs)
- */
-function filterProjects(filter) {
-    const projectCards = document.querySelectorAll('.project-card');
-
-    projectCards.forEach(card => {
-        const category = card.getAttribute('data-category');
-
-        if (filter === 'all' || category === filter) {
-            card.classList.remove('hidden');
-        } else {
-            card.classList.add('hidden');
-        }
-    });
-}
-
-// ============================================
-// FUNCIONALIDADES DEL MODAL Y CAROUSEL
-// ============================================
-
-/**
- * Abre el modal del proyecto con sus imágenes
- * @param {Event} event - Evento del click
- * @param {string} projectId - ID del proyecto
- */
-function openProjectModal(event, projectId) {
-    event.preventDefault();
-
-    // Definir imágenes por proyecto
-    const projectImages = {
-        mcbox: [
-            'assets/images/screens-mcbox-1.jpg',
-            'assets/images/screens-mcbox-2.jpg',
-            'assets/images/screens-mcbox-3.jpg',
-            'assets/images/screens-mcbox-4.jpg',
-            'assets/images/screens-mcbox-5.jpg',
-            'assets/images/screens-mcbox-6.jpg',
-            'assets/images/screens-mcbox-7.jpg',
-            'assets/images/screens-mcbox-8.jpg'
-        ]
+        $goTop.on("click", function () {
+            $("html, body").animate({ scrollTop: 0 }, 100);
+        });
     };
-
-    if (projectImages[projectId]) {
-        currentProjectSlides = projectImages[projectId];
-        currentSlideIndex = 0;
-
-        // Generar slides en el carousel
-        generateCarouselSlides();
-
-        // Generar indicadores
-        generateCarouselIndicators();
-
-        // Mostrar modal
-        const modal = document.getElementById('projectModal');
-        modal.classList.add('active');
-
-        // Mostrar primer slide
-        showSlide(0);
-    }
-}
-
-/**
- * Cierra el modal del proyecto
- */
-function closeProjectModal() {
-    const modal = document.getElementById('projectModal');
-    modal.classList.remove('active');
-    currentSlideIndex = 0;
-}
-
-/**
- * Genera los slides del carousel dinámicamente
- */
-function generateCarouselSlides() {
-    const track = document.querySelector('.carousel-track');
-    track.innerHTML = '';
-
-    currentProjectSlides.forEach((imageSrc, index) => {
-        const img = document.createElement('img');
-        img.src = imageSrc;
-        img.alt = `Screenshot ${index + 1}`;
-        img.className = 'carousel-slide' + (index === 0 ? ' active' : '');
-        track.appendChild(img);
-    });
-}
-
-/**
- * Genera los indicadores del carousel
- */
-function generateCarouselIndicators() {
-    const indicatorsContainer = document.getElementById('indicators');
-    indicatorsContainer.innerHTML = '';
-
-    currentProjectSlides.forEach((_, index) => {
-        const dot = document.createElement('div');
-        dot.className = 'carousel-dot' + (index === 0 ? ' active' : '');
-        dot.onclick = () => showSlide(index);
-        indicatorsContainer.appendChild(dot);
-    });
-}
-
-/**
- * Muestra un slide específico
- * @param {number} index - Índice del slide
- */
-function showSlide(index) {
-    const slides = document.querySelectorAll('.carousel-slide');
-
-    // Validar índice
-    if (index >= currentProjectSlides.length) {
-        currentSlideIndex = 0;
-    } else if (index < 0) {
-        currentSlideIndex = currentProjectSlides.length - 1;
-    } else {
-        currentSlideIndex = index;
-    }
-
-    // Actualizar visibilidad de slides
-    slides.forEach((slide, idx) => {
-        slide.classList.toggle('active', idx === currentSlideIndex);
-    });
-
-    // Actualizar indicadores
-    document.querySelectorAll('.carousel-dot').forEach((dot, idx) => {
-        dot.classList.toggle('active', idx === currentSlideIndex);
-    });
-}
-
-/**
- * Navega al siguiente slide
- */
-function nextSlide() {
-    showSlide(currentSlideIndex + 1);
-}
-
-/**
- * Navega al slide anterior
- */
-function prevSlide() {
-    showSlide(currentSlideIndex - 1);
-}
-
-/**
- * Cierra el modal al presionar ESC
- */
-document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-        closeProjectModal();
-    }
-});
-
-// ============================================
-// FUNCIONALIDADES DEL NAVBAR
-// ============================================
-
-/**
- * Actualiza el estado activo del navbar según la página actual
- */
-function updateActiveNavLink() {
-    // Obtener la ruta actual del archivo
-    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-
-    // Obtener todos los enlaces del navbar
-    const navLinks = document.querySelectorAll('.nav-link');
-
-    // Remover la clase active de todos los enlaces
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-    });
-
-    // Añadir la clase active al enlace correspondiente
-    navLinks.forEach(link => {
-        const href = link.getAttribute('href');
-        if (href === currentPage || (currentPage === '' && href === 'index.html')) {
-            link.classList.add('active');
+    /* Infinite Slide 
+    -------------------------------------------------------------------------*/
+    var infiniteSlide = function () {
+        if ($(".infiniteSlide").length > 0) {
+            $(".infiniteSlide").each(function () {
+                var $this = $(this);
+                var style = $this.data("style") || "left";
+                var clone = $this.data("clone") || 2;
+                var speed = $this.data("speed") || 50;
+                $this.infiniteslide({
+                    speed: speed,
+                    direction: style,
+                    clone: clone,
+                    pauseonhover: false,
+                });
+            });
         }
-    });
-}
-
-/**
- * Maneja el comportamiento del navbar al hacer scroll
- */
-function handleNavbarScroll() {
-    const navbar = document.querySelector('.navbar');
-
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar.style.borderBottomColor = 'rgba(42, 47, 74, 0.5)';
-        } else {
-            navbar.style.borderBottomColor = 'var(--color-border)';
+    };
+    /* Update Clock
+    -------------------------------------------------------------------------*/
+    var updateClock = () => {
+        function startClocks(selector = ".clock") {
+            function updateClock() {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString("en-GB");
+                document.querySelectorAll(selector).forEach((el) => {
+                    el.textContent = timeString;
+                });
+            }
+            updateClock();
+            setInterval(updateClock, 1000);
         }
-    });
-}
 
-// ============================================
-// MEJORAS DE ACCESIBILIDAD Y UX
-// ============================================
+        startClocks(".clock");
+    };
+    /* Cursor Trail
+    -------------------------------------------------------------------------*/
+    var cursorTrail = () => {
+        const canvas = document.getElementById("trail");
+        const ctx = canvas.getContext("2d");
+        let w = window.innerWidth,
+            h = window.innerHeight;
+        canvas.width = w;
+        canvas.height = h;
 
-/**
- * Añade soporte para navegación por teclado en botones
- */
-function enhanceKeyboardNavigation() {
-    const buttons = document.querySelectorAll('.btn, .contact-link');
+        let points = [];
+        let ripples = [];
 
-    buttons.forEach(button => {
-        button.addEventListener('keydown', (event) => {
-            if (event.key === 'Enter' || event.key === ' ') {
-                button.click();
+        window.addEventListener("resize", () => {
+            w = window.innerWidth;
+            h = window.innerHeight;
+            canvas.width = w;
+            canvas.height = h;
+        });
+
+        window.addEventListener("mousemove", (e) => {
+            points.push({ x: e.clientX, y: e.clientY });
+            if (points.length > 10) points.shift();
+        });
+
+        window.addEventListener("click", (e) => {
+            ripples.push({
+                x: e.clientX,
+                y: e.clientY,
+                radius: 0,
+                alpha: 1,
+            });
+        });
+
+        function draw() {
+            ctx.clearRect(0, 0, w, h);
+
+            if (points.length > 1) {
+                ctx.beginPath();
+                ctx.moveTo(points[0].x, points[0].y);
+                for (let i = 1; i < points.length; i++) {
+                    ctx.lineTo(points[i].x, points[i].y);
+                }
+                let last = points[points.length - 1];
+                let grad = ctx.createLinearGradient(points[0].x, points[0].y, last.x, last.y);
+                grad.addColorStop(0, "black");
+                grad.addColorStop(1, "white");
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 3;
+                ctx.lineCap = "round";
+                ctx.stroke();
             }
-        });
-    });
-}
 
-/**
- * Mejora la experiencia con scroll suave
- */
-function smoothScrollLinks() {
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', (event) => {
-            event.preventDefault();
-            const target = document.querySelector(anchor.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth' });
-            }
-        });
-    });
-}
+            ripples.forEach((r, i) => {
+                ctx.beginPath();
+                ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+                ctx.strokeStyle = `rgba(255,255,255,${r.alpha})`;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                r.radius += 1;
+                r.alpha -= 0.02;
+            });
+            ripples = ripples.filter((r) => r.alpha > 0);
 
-// ============================================
-// FUNCIONES DE UTILIDAD
-// ============================================
-
-/**
- * Valida si un email es válido (básica)
- * @param {string} email - Email a validar
- * @returns {boolean} true si es válido
- */
-function isValidEmail(email) {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
-}
-
-/**
- * Añade un evento de click a los enlaces de contacto para tracking simple
- */
-function trackContactLinks() {
-    const contactLinks = document.querySelectorAll('.contact-link');
-
-    contactLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            const href = link.getAttribute('href');
-            const contactType = link.textContent.includes('linkedin') ? 'linkedin' :
-                link.textContent.includes('github') ? 'github' :
-                    link.textContent.includes('@') ? 'email' : 'other';
-
-            // Aquí se podría implementar analytics
-            console.log(`Contacto: ${contactType}`);
-        });
-    });
-}
-
-// ============================================
-// EFECTOS DE HOVER EN CARDS
-// ============================================
-
-/**
- * Añade efectos visuales a las tarjetas de proyectos
- */
-function enhanceProjectCards() {
-    const projectCards = document.querySelectorAll('.project-card');
-
-    projectCards.forEach(card => {
-        card.addEventListener('mouseenter', () => {
-            card.style.transform = 'translateY(-4px)';
-        });
-
-        card.addEventListener('mouseleave', () => {
-            card.style.transform = 'translateY(0)';
-        });
-    });
-}
-
-/**
- * Añade efectos visuales a las tarjetas de tecnologías
- */
-function enhanceTechCards() {
-    const techCards = document.querySelectorAll('.tech-category');
-
-    techCards.forEach(card => {
-        card.addEventListener('mouseenter', () => {
-            card.style.transform = 'translateY(-4px)';
-        });
-
-        card.addEventListener('mouseleave', () => {
-            card.style.transform = 'translateY(0)';
-        });
-    });
-}
-
-/**
- * Añade efectos visuales a las tarjetas de contacto
- */
-function enhanceContactCards() {
-    const contactCards = document.querySelectorAll('.contact-item');
-
-    contactCards.forEach(card => {
-        card.addEventListener('mouseenter', () => {
-            card.style.transform = 'translateY(-4px)';
-        });
-
-        card.addEventListener('mouseleave', () => {
-            card.style.transform = 'translateY(0)';
-        });
-    });
-}
-
-// ============================================
-// DETECCIÓN DE TEMAS Y PREFERENCIAS
-// ============================================
-
-/**
- * Detecta y respeta las preferencias de tema del sistema
- */
-function detectThemePreference() {
-    // En este caso, el sitio está diseñado para modo oscuro
-    // Pero se podría expandir para soportar modo claro en el futuro
-
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        document.documentElement.style.colorScheme = 'dark';
-    }
-
-    // Escuchar cambios de preferencia de tema
-    if (window.matchMedia) {
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-            document.documentElement.style.colorScheme = e.matches ? 'dark' : 'light';
-        });
-    }
-}
-
-/**
- * Respeta las preferencias de animaciones reducidas
- */
-function respectReducedMotion() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.style.scrollBehavior = 'auto';
-
-        // Remover transiciones si el usuario prefiere movimiento reducido
-        const styleElement = document.createElement('style');
-        styleElement.textContent = `
-            * {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-        `;
-        document.head.appendChild(styleElement);
-    }
-}
-
-// ============================================
-// INICIALIZACIÓN
-// ============================================
-
-/**
- * Función principal que inicializa todas las funcionalidades
- */
-function init() {
-    // Actualizar nav activo
-    updateActiveNavLink();
-
-    // Manejo del navbar al hacer scroll
-    handleNavbarScroll();
-
-    // Mejorar navegación por teclado
-    enhanceKeyboardNavigation();
-
-    // Scroll suave
-    smoothScrollLinks();
-
-    // Tracking de contactos
-    trackContactLinks();
-
-    // Efectos en cards
-    enhanceProjectCards();
-    enhanceTechCards();
-    enhanceContactCards();
-
-    // Inicializar filtros de proyectos
-    initProjectFilters();
-    initContactForm();
-    initStatsAnimation();
-
-}
-
-// ============================================
-// ANIMACIÓN DE ESTADÍSTICAS
-// ============================================
-
-/**
- * Inicializa la animación de contadores de estadísticas
- */
-function initStatsAnimation() {
-    const statsSection = document.querySelector('.about-stats');
-    if (!statsSection) return;
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const statNumbers = document.querySelectorAll('.stat-number');
-                statNumbers.forEach(stat => {
-                    if (!stat.hasAttribute('data-animated')) {
-                        animateCounter(stat);
-                        stat.setAttribute('data-animated', 'true');
+            requestAnimationFrame(draw);
+        }
+        draw();
+    };
+    /* Counter Odo
+    -------------------------------------------------------------------------*/
+    var counterOdo = () => {
+        function isElementInViewport($el) {
+            var top = $el.offset().top;
+            var bottom = top + $el.outerHeight();
+            var viewportTop = $(window).scrollTop();
+            var viewportBottom = viewportTop + $(window).height();
+            return bottom > viewportTop && top < viewportBottom;
+        }
+        if ($(".counter-scroll").length > 0) {
+            $(window).on("scroll", function () {
+                $(".wg-counter").each(function () {
+                    var $counter = $(this);
+                    if (isElementInViewport($counter) && !$counter.hasClass("counted")) {
+                        $counter.addClass("counted");
+                        var targetNumber = $counter.find(".odometer").data("number");
+                        setTimeout(function () {
+                            $counter.find(".odometer").text(targetNumber);
+                        }, 0);
                     }
                 });
-                observer.unobserve(entry.target);
+            });
+        }
+    };
+    /* Setting Color
+    -------------------------------------------------------------------------*/
+    const settingColor = () => {
+        if (!$(".settings-color").length) return;
+
+        const COLOR_KEY = "selectedColorIndex";
+
+        const savedIndex = localStorage.getItem(COLOR_KEY);
+
+        if (savedIndex !== null) {
+            setColor(savedIndex);
+            setActiveItem(savedIndex - 1);
+        }
+
+        $(".choose-item").on("click", function () {
+            const index = $(this).index();
+            setColor(index + 1);
+            setActiveItem(index);
+            localStorage.setItem(COLOR_KEY, index + 1);
+        });
+
+        function setColor(index) {
+            $("body").attr("data-color-primary", "color-primary-" + index);
+        }
+
+        function setActiveItem(index) {
+            $(".choose-item").removeClass("active").eq(index).addClass("active");
+        }
+    };
+    /* Open Menu
+    -------------------------------------------------------------------------*/
+    var openMbMenu = () => {
+        $(".open-mb-menu").on("click", function () {
+            $(".offcanvas-menu").addClass("show");
+            $("body").toggleClass("overflow-hidden");
+        });
+
+        $(".close-mb-menu").on("click", function () {
+            $(".offcanvas-menu").removeClass("show");
+            $("body").toggleClass("overflow-hidden");
+        });
+    };
+    /* Click Active
+    -------------------------------------------------------------------------*/
+    var clickActive = () => {
+        $(".btn-active").on("mouseenter", function () {
+            var $btn = $(this);
+            if ($btn.hasClass("active")) {
+            } else {
+                $(".main-action-active .btn-active").removeClass("active");
+                $btn.addClass("active");
             }
         });
-    }, { threshold: 0.5 });
+    };
 
-    observer.observe(statsSection);
-}
-
-/**
- * Anima un contador desde 0 hasta el valor objetivo
- * @param {HTMLElement} element - Elemento con el número a animar
- */
-function animateCounter(element) {
-    const targetText = element.textContent.trim();
-    const target = parseInt(targetText.match(/\d+/)[0]);
-    let current = 0;
-    const suffix = targetText.replace(/\d+/g, '');
-    const increment = Math.ceil(target / 50);
-    const duration = 1000;
-    const steps = duration / 50;
-
-    const counter = setInterval(() => {
-        current += increment;
-        if (current >= target) {
-            element.textContent = target + suffix;
-            clearInterval(counter);
-        } else {
-            element.textContent = current + suffix;
-        }
-    }, duration / steps);
-}
-
-// Ejecutar cuando el DOM esté completamente cargado
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-} else {
-    init();
-}
+    // Dom Ready
+    $(function () {
+        infiniteSlide();
+        updateClock();
+        cursorTrail();
+        goTop();
+        settingColor();
+        counterOdo();
+        openMbMenu();
+        clickActive();
+    });
+})(jQuery);
