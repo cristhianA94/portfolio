@@ -42,8 +42,11 @@
 
                 const parent = cards[0].parentElement;
                 parent.style.position = "relative";
-                const centerX = parent.clientWidth / 2 - cardW / 2;
-                const centerY = parent.clientHeight / 2 - cardH / 2;
+                // Posicion de imagenes "Who I am?" - Desktop: desplazado a la izquierda, Mobile: debajo del texto
+                const offsetX = isMobile ? 0 : 250;
+                const centerX = parent.clientWidth / 2 - cardW / 2 - offsetX;
+                const offsetY = isMobile ? 350 : 200;
+                const centerY = parent.clientHeight / 2 - cardH / 2 + offsetY;
 
                 cards.forEach((card, i) => {
                     card.style.position = "absolute";
@@ -679,7 +682,8 @@
     };
 
     var runAnimations = () => {
-        serviceScroll();
+        // TODO Descomentar
+        /* serviceScroll(); */
         stackElement();
         scrollSmooth();
         stackElement2();

@@ -1,0 +1,10 @@
+<svg viewBox="0 0 1024 1024" fill="currentColor" width="32" height="32" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <style>
+        :root, .palette0 {color: currentColor;
+            --color0: #bef264;
+            --color1: #84cc16;
+            --color2: #000;
+        }
+    </style>
+    <path d="M586.156 990.755v-436.736h146.534l21.983-170.25h-168.518v-108.682c0-49.276 13.629-82.858 84.368-82.858l90.079-0.037v-152.28c-15.579-2.024-69.050-6.666-131.291-6.666-129.96 0-218.934 79.328-218.934 224.979v125.543h-146.978v170.25h146.978v436.736h175.778z" />
+</svg>

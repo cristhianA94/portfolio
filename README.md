@@ -125,6 +125,7 @@ Usage: `@include res(xl)` (max-width), `@include res(xl, min)` (min-width), `@in
 
 ```bash
 sass assets/scss/app.scss assets/css/styles.css --watch
+sass --watch assets/scss/app.scss:assets/css/styles.css
 ```
 
 ### Prerequisites

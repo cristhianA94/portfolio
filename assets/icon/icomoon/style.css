@@ -1,10 +1,10 @@
 @font-face {
   font-family: 'icomoon';
-  src:  url('fonts/icomoon.eot?rn2pd4');
-  src:  url('fonts/icomoon.eot?rn2pd4#iefix') format('embedded-opentype'),
-    url('fonts/icomoon.ttf?rn2pd4') format('truetype'),
-    url('fonts/icomoon.woff?rn2pd4') format('woff'),
-    url('fonts/icomoon.svg?rn2pd4#icomoon') format('svg');
+  src:  url('fonts/icomoon.eot?54pvxd');
+  src:  url('fonts/icomoon.eot?54pvxd#iefix') format('embedded-opentype'),
+    url('fonts/icomoon.ttf?54pvxd') format('truetype'),
+    url('fonts/icomoon.woff?54pvxd') format('woff'),
+    url('fonts/icomoon.svg?54pvxd#icomoon') format('svg');
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -19,6 +19,16 @@
   font-variant: normal;
   text-transform: none;
   line-height: 1;
+  
+  /* Enable Ligatures ================ */
+  letter-spacing: 0;
+  -webkit-font-feature-settings: "liga";
+  -moz-font-feature-settings: "liga=1";
+  -moz-font-feature-settings: "liga";
+  -ms-font-feature-settings: "liga" 1;
+  font-feature-settings: "liga";
+  -webkit-font-variant-ligatures: discretionary-ligatures;
+  font-variant-ligatures: discretionary-ligatures;
 
   /* Better Font Rendering =========== */
   -webkit-font-smoothing: antialiased;
@@ -84,4 +94,10 @@
 }
 .icon-terminal:before {
   content: "\ea81";
+}
+.icon-eye-minus:before {
+  content: "\e9d0";
+}
+.icon-neutral:before {
+  content: "\e9f7";
 }

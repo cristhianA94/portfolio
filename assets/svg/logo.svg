@@ -1,0 +1,29 @@
+<svg viewBox="0 0 40 44" width="29.090909" height="32" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <style>
+        :root, .palette0 {color: currentColor;
+            --color0: #bef264;
+            --color1: #84cc16;
+            --color2: #000;
+        }
+    </style>
+    <!-- Fondo oscuro optimizado -->
+    <rect fill="var(--color2, #000)" width="40" height="44" rx="4" />
+    <defs>
+        <!-- Gradiente verde lima -->
+        <linearGradient id="logo_brushGreenSmall" x1="0%" x2="100%" y1="0%" y2="100%">
+            <stop offset="0%" stop-color="var(--color1, #84cc16)" stop-opacity="1" />
+            <stop offset="100%" stop-color="var(--color0, #bef264)" stop-opacity="1" />
+        </linearGradient>
+        <!-- Filtro de resplandor sutil -->
+        <filter id="logo_glowSmall" width="140%" height="140%" x="-20%" y="-20%">
+            <feGaussianBlur result="blur" stdDeviation="1" />
+            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+        </filter>
+    </defs>
+    <!-- Grupo centrado: ajustado el valor de X para equilibrar el peso visual de la C -->
+    <g transform="translate(21 22)" filter="url(#logo_glowSmall)">
+        <path fill="url(#logo_brushGreenSmall)" d="M12-8c-4-7-26-8-28 8S8 18 14 10c-6 4-24 4-25-10S8-13 12-8z">
+            <animate attributeName="opacity" dur="4s" repeatCount="indefinite" values="0.9;1;0.9" />
+        </path>
+    </g>
+</svg>

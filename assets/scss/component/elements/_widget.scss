@@ -97,8 +97,6 @@
         }
     }
 
-
-
     .content {
         display: flex;
         flex-direction: column;
@@ -115,7 +113,7 @@
 
     @include res(lg, min) {
         .desc {
-            -webkit-line-clamp: 3;
+            -webkit-line-clamp: 4;
             -webkit-box-orient: vertical;
             display: -webkit-box;
             overflow: hidden;

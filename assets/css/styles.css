@@ -720,8 +720,8 @@ h6,
 }
 
 .text-display-2 {
-  font-size: clamp(32px, 6vw, 72px);
-  line-height: clamp(40px, 6.5vw, 80px);
+  font-size: clamp(20px, 4vw, 50px);
+  line-height: clamp(60px, 3.5vw, 65px);
 }
 
 .text-body-1 {
@@ -740,7 +740,7 @@ h6,
 }
 
 .text-caption {
-  font-size: 12px;
+  font-size: 14px;
   line-height: 16px;
   letter-spacing: -0.01em;
 }
@@ -1049,8 +1049,8 @@ h6,
 
 /* Spacing */
 .flat-spacing {
-  padding-top: 120px;
-  padding-bottom: 120px;
+  padding-top: 100px;
+  padding-bottom: 100px;
 }
 @media (max-width: 1439px) {
   .flat-spacing {
@@ -4348,7 +4348,7 @@ button.animate-btn::after,
   display: flex;
   align-items: end;
 }
-.section-hero-v1 .Cristhian-large {
+.section-hero-v1 .cristhian-large {
   font-size: clamp(80px, 16vw, 200px);
   line-height: clamp(96px, 14vw, 176px);
   font-weight: 550;
@@ -4670,26 +4670,26 @@ button.animate-btn::after,
   justify-content: center;
   z-index: 2;
 }
-.section-about-me .Cristhian-video {
+.section-about-me .about-video {
   position: relative;
   display: flex;
 }
-.section-about-me .Cristhian-video .video {
+.section-about-me .about-video .video {
   background-blend-mode: luminosity;
   max-height: 666px;
   aspect-ratio: 0.8003003003;
   filter: grayscale(100%);
 }
-.section-about-me .Cristhian-video .overlay {
+.section-about-me .about-video .overlay {
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
 }
-.section-about-me .Cristhian-video .overlay.mark-1 {
+.section-about-me .about-video .overlay.mark-1 {
   background: linear-gradient(270deg, #000 0%, rgba(255, 255, 255, 0) 20%, rgba(255, 255, 255, 0) 80%, #000 100%);
 }
-.section-about-me .Cristhian-video .overlay.mark-2 {
+.section-about-me .about-video .overlay.mark-2 {
   background: linear-gradient(180deg, #000 0%, rgba(255, 255, 255, 0) 20%, rgba(255, 255, 255, 0) 80%, #000 100%);
 }
 .section-about-me .col-right .br-line {
@@ -4741,27 +4741,27 @@ button.animate-btn::after,
   text-align: end;
 }
 
-.section-about-me-v2 .Cristhian-video {
+.section-about-me-v2 .about-video {
   position: relative;
   display: flex;
 }
-.section-about-me-v2 .Cristhian-video .video {
+.section-about-me-v2 .about-video .video {
   background-blend-mode: luminosity;
   min-height: 500px;
   aspect-ratio: 1.7777777778;
   filter: grayscale(100%);
   z-index: 0;
 }
-.section-about-me-v2 .Cristhian-video .overlay {
+.section-about-me-v2 .about-video .overlay {
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
 }
-.section-about-me-v2 .Cristhian-video .overlay.mark {
+.section-about-me-v2 .about-video .overlay.mark {
   background: linear-gradient(270deg, #000 0%, rgba(255, 255, 255, 0) 20%, rgba(255, 255, 255, 0) 80%, #000 100%), linear-gradient(180deg, #000 0%, rgba(255, 255, 255, 0) 20%, rgba(255, 255, 255, 0) 80%, #000 100%);
 }
-.section-about-me-v2 .Cristhian-video .overlay.bg-effect {
+.section-about-me-v2 .about-video .overlay.bg-effect {
   background: var(--white);
   mix-blend-mode: color-burn;
 }
@@ -4810,9 +4810,6 @@ button.animate-btn::after,
   }
 }
 
-.section-brand {
-  /*-- min, between, max --*/
-}
 .section-brand .tf-grid-layout {
   gap: 0;
 }
@@ -4864,6 +4861,9 @@ button.animate-btn::after,
     border-left: 1px solid var(--white-16);
   }
 }
+.section-brand {
+  /*-- min, between, max --*/
+}
 @media (min-width: 576px) and (max-width: 767px) {
   .section-brand .brand-list {
     grid-template-columns: repeat(3, 1fr);
@@ -4890,9 +4890,6 @@ button.animate-btn::after,
 .section-award {
   position: relative;
   overflow: hidden;
-}
-.section-award .col-right {
-  padding-bottom: 492px;
 }
 .section-award .award-list {
   display: grid;
@@ -4957,8 +4954,8 @@ button.animate-btn::after,
 }
 
 .flip-image {
-  width: 300px;
-  height: 300px;
+  width: 250px;
+  height: 250px;
   border-radius: 16px;
   background-size: cover;
   background-position: center;
@@ -5053,7 +5050,6 @@ button.animate-btn::after,
 }
 @media (min-width: 1440px) {
   .section-pricing {
-    padding-top: 150px;
     padding-bottom: 300px;
   }
   .section-pricing.type-2 {
@@ -5086,15 +5082,11 @@ button.animate-btn::after,
   top: 0;
   left: 0;
   right: 0;
+  height: auto;
 }
 .section-cta .bg-img img {
   width: 100%;
   transform: translateY(-35%);
-}
-@media (min-width: 1440px) {
-  .section-cta {
-    padding-bottom: 180px;
-  }
 }
 
 .logo-custom {
@@ -5564,7 +5556,6 @@ button.animate-btn::after,
   display: flex;
   gap: 121px;
   position: relative;
-  /*-- min, between, max --*/
 }
 .wg-service-2 .main-image {
   position: relative;
@@ -5625,11 +5616,11 @@ button.animate-btn::after,
   }
 }
 @media (max-width: 1199px) {
-  .wg-service-2 {
-    gap: 60px;
-  }
   .wg-service-2:not(:last-child) {
     margin-bottom: 60px;
+  }
+  .wg-service-2 {
+    gap: 60px;
   }
   .wg-service-2 .image {
     height: 100%;
@@ -5692,6 +5683,9 @@ button.animate-btn::after,
   .wg-service-2 .action {
     display: none;
   }
+}
+.wg-service-2 {
+  /*-- min, between, max --*/
 }
 @media (min-width: 576px) and (max-width: 1199px) {
   .wg-service-2 .desc {
@@ -6179,7 +6173,7 @@ button.animate-btn::after,
 }
 @media (min-width: 992px) {
   .wg-process .desc {
-    -webkit-line-clamp: 3;
+    -webkit-line-clamp: 4;
     -webkit-box-orient: vertical;
     display: -webkit-box;
     overflow: hidden;
@@ -6194,11 +6188,11 @@ button.animate-btn::after,
   }
 }
 @media (max-width: 1199px) {
-  .wg-process {
-    padding: 20px 15px;
-  }
   .wg-process .img-icon {
     max-width: 80px;
+  }
+  .wg-process {
+    padding: 20px 15px;
   }
 }
 @media (max-width: 767px) {
@@ -6951,7 +6945,7 @@ button.animate-btn::after,
   z-index: 9;
   width: 100%;
   font-size: 14px;
-  max-height: 160px;
+  max-height: 240px;
   overflow: auto;
 }
 
@@ -7323,8 +7317,8 @@ button.animate-btn::after,
  ------------------------------------------------------------------------------ */
 /*--------- Abstracts variable ---------- */
 .tf-footer .footer-inner {
-  padding-top: 40px;
-  padding-bottom: 40px;
+  padding-top: 220px;
+  padding-bottom: 50px;
 }
 .tf-footer .br-line {
   background-color: var(--white-16);
@@ -7371,10 +7365,6 @@ button.animate-btn::after,
 
 .footer-bottom {
   padding-bottom: 60px;
-}
-.footer-bottom .img-agency {
-  margin-bottom: 40px;
-  display: flex;
 }
 .footer-bottom .bottom {
   display: flex;

@@ -32,7 +32,7 @@
     display: flex;
     align-items: end;
 
-    .Cristhian-large {
+    .cristhian-large {
         font-size: clamp(80px, 16vw, 200px);
         line-height: clamp(96px, 14vw, 176px);
         font-weight: 550;
@@ -450,7 +450,7 @@
         }
     }
 
-    .Cristhian-video {
+    .about-video {
         position: relative;
         display: flex;
 
@@ -544,7 +544,7 @@
 }
 
 .section-about-me-v2 {
-    .Cristhian-video {
+    .about-video {
         position: relative;
         display: flex;
 
@@ -721,10 +721,6 @@
     position: relative;
     overflow: hidden;
 
-    .col-right {
-        padding-bottom: 492px;
-    }
-
     .award-list {
         display: grid;
         gap: 4px;
@@ -803,8 +799,8 @@
 }
 
 .flip-image {
-    width: 300px;
-    height: 300px;
+    width: 250px;
+    height: 250px;
     border-radius: 16px;
     background-size: cover;
     background-position: center;
@@ -886,7 +882,6 @@
         top: 0;
         bottom: 0;
         z-index: -1;
-
         display: flex;
         justify-content: center;
         align-items: end;
@@ -906,7 +901,6 @@
     }
 
     @include res(xxl, min) {
-        padding-top: 150px;
         padding-bottom: 300px;
 
         &.type-2 {
@@ -946,15 +940,12 @@
         top: 0;
         left: 0;
         right: 0;
+        height: auto;
 
         img {
             width: 100%;
             transform: translateY(-35%);
         }
-    }
-
-    @include res(xxl, min) {
-        padding-bottom: 180px;
     }
 }
 
